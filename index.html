@@ -1,1 +1,556 @@
-test
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Koi Works Studio — Mobile Game Developer</title>
+<meta name="description" content="Koi Works Studio is an independent mobile game studio crafting playful, addictive, and beautifully designed games." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,wght@0,600;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b14;
+    --bg-2:#111126;
+    --ink:#f4f1ea;
+    --muted:#a9a6c2;
+    --pink:#ff4d8d;
+    --orange:#ff8b3d;
+    --yellow:#ffd23f;
+    --mint:#4dd8b0;
+    --blue:#4da3ff;
+    --purple:#9b6dff;
+    --card:#15152a;
+    --border:rgba(255,255,255,0.08);
+  }
+ 
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+ 
+  /* ---------- Animated blobby background ---------- */
+  .bg-art{
+    position:fixed;inset:0;z-index:-1;overflow:hidden;
+    background:
+      radial-gradient(1200px 800px at 10% -10%, rgba(155,109,255,.25), transparent 60%),
+      radial-gradient(900px 700px at 110% 20%, rgba(255,77,141,.22), transparent 60%),
+      radial-gradient(800px 600px at 50% 120%, rgba(77,216,176,.18), transparent 60%),
+      var(--bg);
+  }
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 18s ease-in-out infinite}
+  .blob.b1{width:420px;height:420px;background:var(--pink);top:-80px;left:-80px}
+  .blob.b2{width:380px;height:380px;background:var(--blue);top:40%;right:-100px;animation-delay:-6s}
+  .blob.b3{width:340px;height:340px;background:var(--yellow);bottom:-120px;left:30%;animation-delay:-12s;opacity:.35}
+  @keyframes float{
+    0%,100%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(40px,-30px) scale(1.08)}
+  }
+ 
+  /* Grain */
+  .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/></svg>");}
+ 
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+    backdrop-filter:blur(16px);
+    background:rgba(11,11,20,0.55);
+    border-bottom:1px solid var(--border);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+  .brand-mark{
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--pink),var(--orange));
+    box-shadow:0 8px 24px rgba(255,77,141,.35);
+    position:relative;
+  }
+  .brand-mark svg{width:22px;height:22px}
+  .brand-name{font-size:17px}
+  .brand-name span{color:var(--yellow)}
+  .nav-links{display:flex;gap:26px;font-size:14.5px;color:var(--muted)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{
+    padding:10px 16px;border-radius:999px;
+    background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(244,241,234,.15)}
+  @media (max-width:780px){.nav-links{display:none}}
+ 
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+  section{padding:120px 0}
+  @media (max-width:780px){section{padding:80px 0}}
+ 
+  /* ---------- Hero ---------- */
+  .hero{padding:90px 0 60px;position:relative}
+  .hero .pill{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 14px;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid var(--border);
+    font-size:13.5px;color:var(--muted);margin-bottom:26px;
+  }
+  .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(77,216,176,.2);animation:pulse 2s infinite}
+  @keyframes pulse{50%{transform:scale(1.2)}}
+ 
+  .hero h1{
+    font-family:'Fraunces',serif;font-weight:800;
+    font-size:clamp(44px,8vw,104px);line-height:.98;letter-spacing:-.02em;
+    margin-bottom:28px;
+  }
+  .hero h1 em{font-style:italic;color:var(--yellow);font-weight:700}
+  .hero h1 .grad{
+    background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{max-width:640px;color:var(--muted);font-size:clamp(16px,1.6vw,19px);margin-bottom:36px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 22px;border-radius:999px;font-weight:600;font-size:15px;
+    transition:transform .2s, box-shadow .2s, background .2s;
+    border:1px solid transparent;cursor:pointer;
+  }
+  .btn-primary{background:var(--ink);color:var(--bg)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,255,255,.15)}
+  .btn-ghost{background:transparent;border-color:var(--border);color:var(--ink)}
+  .btn-ghost:hover{background:rgba(255,255,255,.05)}
+ 
+  /* floating game emojis */
+  .floaters{position:absolute;inset:0;pointer-events:none}
+  .floaters span{
+    position:absolute;font-size:42px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4));
+    animation:bob 6s ease-in-out infinite;
+  }
+  .floaters span:nth-child(1){top:10%;right:8%;animation-delay:0s}
+  .floaters span:nth-child(2){top:55%;right:18%;animation-delay:-1.5s;font-size:34px}
+  .floaters span:nth-child(3){top:30%;right:2%;animation-delay:-3s;font-size:28px}
+  .floaters span:nth-child(4){top:75%;right:30%;animation-delay:-4.5s;font-size:38px}
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(-6deg)}
+    50%{transform:translateY(-18px) rotate(6deg)}
+  }
+  @media (max-width:780px){.floaters{opacity:.5}}
+ 
+  /* ---------- Stats strip ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:20px;margin-top:60px;padding:26px;
+    border:1px solid var(--border);border-radius:22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  }
+  .stat{text-align:center}
+  .stat .num{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(26px,3.2vw,38px);line-height:1}
+  .stat .lbl{color:var(--muted);font-size:13px;margin-top:6px;letter-spacing:.04em;text-transform:uppercase}
+  .stat .num.c1{color:var(--pink)}
+  .stat .num.c2{color:var(--yellow)}
+  .stat .num.c3{color:var(--mint)}
+  .stat .num.c4{color:var(--blue)}
+  @media (max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+ 
+  /* ---------- Section header ---------- */
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+  .section-title{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.02em}
+  .section-title em{font-style:italic;color:var(--pink)}
+  .section-sub{color:var(--muted);max-width:460px;font-size:16px}
+ 
+  /* ---------- Games grid ---------- */
+  .games{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  @media (max-width:980px){.games{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.games{grid-template-columns:1fr}}
+ 
+  .game-card{
+    position:relative;border-radius:26px;overflow:hidden;
+    background:var(--card);border:1px solid var(--border);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+    display:flex;flex-direction:column;
+  }
+  .game-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .game-card::before{
+    content:"";position:absolute;inset:0;z-index:0;opacity:.0;
+    transition:opacity .35s;pointer-events:none;
+  }
+  .game-card:hover::before{opacity:.15}
+  .game-card.wordle::before{background:linear-gradient(135deg,var(--mint),var(--blue))}
+  .game-card.peeksy::before{background:linear-gradient(135deg,var(--pink),var(--purple))}
+  .game-card.hexora::before{background:linear-gradient(135deg,var(--orange),var(--yellow))}
+ 
+  .shot{
+    position:relative;aspect-ratio:9/16;overflow:hidden;
+    background:#0e0e1d;
+    display:grid;place-items:center;
+  }
+  .shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .game-card:hover .shot img{transform:scale(1.05)}
+  .shot .placeholder{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:var(--muted);font-size:13px;letter-spacing:.05em;text-transform:uppercase;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0 10px, transparent 10px 20px),
+      linear-gradient(135deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+  }
+  .shot .placeholder .icon{font-size:52px;filter:grayscale(.2)}
+  .shot .badge{
+    position:absolute;top:14px;left:14px;z-index:2;
+    padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;
+    background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .shot .badge.live{color:var(--mint)}
+  .shot .badge.live .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(77,216,176,.2);animation:pulse 2s infinite}
+  .shot .badge.soon{color:var(--yellow)}
+ 
+  .game-body{padding:22px 22px 24px;position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;flex:1}
+  .game-title{font-family:'Fraunces',serif;font-weight:700;font-size:24px;line-height:1.15;display:flex;align-items:center;gap:8px}
+  .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .game-desc{color:var(--muted);font-size:14.5px;line-height:1.55;flex:1}
+  .game-action{margin-top:14px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+  .game-card.wordle .game-action{color:var(--mint)}
+  .game-card.peeksy .game-action,
+  .game-card.hexora .game-action{color:var(--muted)}
+  .game-action .arrow{transition:transform .25s}
+  .game-card:hover .game-action .arrow{transform:translateX(4px)}
+ 
+  /* ---------- About ---------- */
+  .about{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center}
+  @media (max-width:900px){.about{grid-template-columns:1fr}}
+  .about h2{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.02em;margin-bottom:22px}
+  .about h2 em{font-style:italic;color:var(--yellow)}
+  .about p{color:var(--muted);font-size:16.5px;margin-bottom:16px}
+  .values{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .value{
+    padding:20px;border-radius:18px;border:1px solid var(--border);
+    background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+  }
+  .value .ico{font-size:26px;margin-bottom:10px}
+  .value h4{font-weight:600;font-size:15px;margin-bottom:4px}
+  .value p{font-size:13.5px;margin:0}
+ 
+  .koi-art{
+    position:relative;aspect-ratio:1/1;max-width:460px;margin:0 auto;
+    border-radius:30px;overflow:hidden;
+    background:
+      radial-gradient(600px 400px at 30% 20%, rgba(255,77,141,.5), transparent 60%),
+      radial-gradient(500px 400px at 80% 80%, rgba(77,163,255,.5), transparent 60%),
+      linear-gradient(135deg,#1a1230,#0e1730);
+    border:1px solid var(--border);
+    display:grid;place-items:center;
+  }
+  .koi-art svg{width:70%;height:70%;animation:swim 8s ease-in-out infinite}
+  @keyframes swim{
+    0%,100%{transform:translateY(0) rotate(-3deg)}
+    50%{transform:translateY(-14px) rotate(3deg)}
+  }
+ 
+  /* ---------- Contact ---------- */
+  .contact-box{
+    padding:50px 40px;border-radius:30px;
+    background:linear-gradient(135deg,rgba(255,77,141,.15),rgba(77,163,255,.1));
+    border:1px solid var(--border);text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .contact-box::before{
+    content:"";position:absolute;inset:-2px;z-index:-1;border-radius:32px;
+    background:linear-gradient(135deg,var(--pink),var(--blue),var(--yellow));
+    opacity:.15;filter:blur(40px);
+  }
+  .contact-box h2{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin-bottom:14px}
+  .contact-box p{color:var(--muted);max-width:520px;margin:0 auto 26px;font-size:16px}
+  .contact-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+ 
+  /* ---------- Footer ---------- */
+  footer{
+    padding:50px 0 40px;border-top:1px solid var(--border);
+    color:var(--muted);font-size:14px;
+  }
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .socials{display:flex;gap:12px}
+  .socials a{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    border:1px solid var(--border);transition:all .2s;
+  }
+  .socials a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ 
+  /* Reveal on scroll */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+ 
+<div class="bg-art">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+<div class="grain"></div>
+ 
+<!-- NAV -->
+<nav>
+  <a href="#top" class="brand">
+    <div class="brand-mark">
+
+    </div>
+    <div class="brand-name">Koi Works <span>Studio</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#games">Games</a>
+    <a href="#about">Studio</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Say hi 👋</a>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="floaters" aria-hidden="true">
+      <span>🎮</span><span>🐟</span><span>✨</span><span>🕹️</span>
+    </div>
+ 
+    <span class="pill"><span class="dot"></span> Independent mobile game studio</span>
+ 
+    <h1>
+      We make <em>tiny</em> games<br/>
+      with <span class="grad">big</span> feelings.
+    </h1>
+ 
+    <p class="lead">
+      Koi Works Studio is a small crew of designers and developers shipping playful, addictive, and beautifully crafted mobile games. We swim against the current — and we make games that stick.
+    </p>
+ 
+    <div class="hero-actions">
+      <a href="#games" class="btn btn-primary">
+        Explore our games
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+ 
+    <div class="stats">
+      <div class="stat"><div class="num c1">3</div><div class="lbl">Titles</div></div>
+      <div class="stat"><div class="num c2">1</div><div class="lbl">Live now</div></div>
+      <div class="stat"><div class="num c3">2</div><div class="lbl">In the oven</div></div>
+      <div class="stat"><div class="num c4">∞</div><div class="lbl">Ideas loading</div></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- GAMES -->
+<section id="games">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="tag" style="margin-bottom:10px">— Our games</div>
+        <h2 class="section-title">Built with love, <em>obsession</em> & late-night coffee.</h2>
+      </div>
+      <p class="section-sub">Three projects, three very different vibes. One studio that cares about every tap, swipe and “just one more go”.</p>
+    </div>
+ 
+    <div class="games">
+ 
+      <!-- WORDLE SÜPER LİG -->
+      <a class="game-card wordle reveal" href="https://play.google.com/store/apps/details?id=com.koiworksstudio.wordlesuperlig" target="_blank" rel="noopener">
+        <div class="shot">
+          <span class="badge live"><span class="dot"></span> Live on Play Store</span>
+          <!-- SRC'i sonradan ekleyeceksin -->
+          <img src="wordle.png" alt="Wordle Süper Lig screenshot" onerror="this.style.display='none'">
+          <div class="placeholder">
+            <div class="icon">⚽</div>
+            <div>Screenshot coming soon</div>
+          </div>
+        </div>
+        <div class="game-body">
+          <div class="tag">Word · Football · Puzzle</div>
+          <div class="game-title">Wordle Süper Lig</div>
+          <div class="game-desc">
+            Test your football knowledge in a fresh Wordle-style experience. Every guess reveals more than just letters — it reveals your instincts.
+          </div>
+          <div class="game-action">
+            Play on Google Play
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </a>
+ 
+      <!-- PEEKSY -->
+      <div class="game-card peeksy reveal">
+        <div class="shot">
+          <span class="badge soon">✨ Coming soon</span>
+          <img src="peeksy.png" alt="Peeksy screenshot" onerror="this.style.display='none'">
+          <div class="placeholder">
+            <div class="icon">👀</div>
+            <div>Screenshot coming soon</div>
+          </div>
+        </div>
+        <div class="game-body">
+          <div class="tag">Guessing · Visual · Casual</div>
+          <div class="game-title">Peeksy</div>
+          <div class="game-desc">
+            Reveal just a tiny part of the hidden image and figure out the whole. A simple idea that quickly turns into an addictive challenge.
+          </div>
+          <div class="game-action">
+            Coming soon on Play Store
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- HEXORA -->
+      <div class="game-card hexora reveal">
+        <div class="shot">
+          <span class="badge soon">✨ Coming soon</span>
+          <img src="hexora.png" alt="Hexora screenshot" onerror="this.style.display='none'">
+          <div class="placeholder">
+            <div class="icon">⬢</div>
+            <div>Screenshot coming soon</div>
+          </div>
+        </div>
+        <div class="game-body">
+          <div class="tag">Strategy · Roguelike · Hex</div>
+          <div class="game-title">Hexora</div>
+          <div class="game-desc">
+            Expand your territory, face unexpected events, and survive each move. Strategy, risk, and progression combined in a hex-based world.
+          </div>
+          <div class="game-action">
+            Coming soon on Play Store
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about">
+      <div class="reveal">
+        <div class="tag" style="margin-bottom:10px">— The studio</div>
+        <h2>Small team. <em>Big</em> playground.</h2>
+        <p>
+          Koi Works Studio is an indie mobile game studio focused on games that feel good in your hand. We care about that first-second hook, the rhythm of a good loop, and the little details most players never notice — but always feel.
+        </p>
+        <p>
+          From word puzzles to hex-based strategy, we like jumping across genres. Our name comes from the koi fish — calm on the outside, endlessly moving underneath. That's pretty much how we build.
+        </p>
+ 
+        <div class="values">
+          <div class="value">
+            <div class="ico">🎯</div>
+            <h4>Gameplay first</h4>
+            <p>If it's not fun in 30 seconds, we start over.</p>
+          </div>
+          <div class="value">
+            <div class="ico">🎨</div>
+            <h4>Design matters</h4>
+            <p>Typography, motion, color. Every pixel earns its spot.</p>
+          </div>
+          <div class="value">
+            <div class="ico">⚡</div>
+            <h4>Ship often</h4>
+            <p>Small updates, real players, real feedback.</p>
+          </div>
+          <div class="value">
+            <div class="ico">❤️</div>
+            <h4>Respect players</h4>
+            <p>No dark patterns. No gross monetization tricks.</p>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="koi-art reveal" aria-hidden="true">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="koi" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff4d8d"/>
+              <stop offset="50%" stop-color="#ff8b3d"/>
+              <stop offset="100%" stop-color="#ffd23f"/>
+            </linearGradient>
+          </defs>
+          <!-- Body -->
+          <path d="M30 100 C 50 60, 110 50, 150 85 C 170 100, 170 110, 150 125 C 110 160, 50 150, 30 110 Z" fill="url(#koi)"/>
+          <!-- Tail -->
+          <path d="M150 85 C 175 70, 185 80, 190 75 C 185 90, 195 100, 190 110 C 185 115, 175 125, 150 125 Z" fill="url(#koi)" opacity=".85"/>
+          <!-- Eye -->
+          <circle cx="55" cy="98" r="5" fill="#0b0b14"/>
+          <circle cx="57" cy="96" r="1.5" fill="#fff"/>
+          <!-- Spots -->
+          <circle cx="90" cy="85" r="8" fill="#fff" opacity=".6"/>
+          <circle cx="115" cy="115" r="6" fill="#fff" opacity=".5"/>
+          <circle cx="130" cy="95" r="5" fill="#0b0b14" opacity=".25"/>
+          <!-- Fin -->
+          <path d="M85 125 C 95 145, 110 145, 115 130 Z" fill="url(#koi)" opacity=".8"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div class="tag" style="margin-bottom:14px">— Let's talk</div>
+      <h2>Got an idea? A press ask?<br/>Just a fun hello?</h2>
+      <p>We love hearing from players, publishers, and fellow dreamers. Drop us a line and we'll get back as fast as we can.</p>
+      <div class="contact-actions">
+        <a href="mailto:koiworks94@gmail.com" class="btn btn-primary">
+          hello@koiworksstudio.com
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.koiworksstudio.wordlesuperlig" target="_blank" rel="noopener" class="btn btn-ghost">Visit on Play Store</a>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> Koi Works Studio — Crafted with 🎮 & ☕</div>
+    <div class="socials">
+      <a href="mailto:koiworks94@gmail.com" aria-label="Email">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z M4 6l8 7 8-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.koiworksstudio.wordlesuperlig" target="_blank" rel="noopener" aria-label="Google Play">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 3l14 9-14 9V3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#top" aria-label="Back to top">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+ 
+<script>
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+ 
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+ 
+  // Smooth anchor scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const id = a.getAttribute('href');
+      if(id.length>1){
+        const t = document.querySelector(id);
+        if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+      }
+    });
+  });
+</script>
+ 
+</body>
+</html>
